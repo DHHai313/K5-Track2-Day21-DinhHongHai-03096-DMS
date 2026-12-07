@@ -67,3 +67,8 @@ nhãn `half`, EAR vùng xám). Chi tiết ở [results.md](results.md).
   chớp mắt/mắt nheo, đổi lại giảm recall; ngưỡng cố định 0,15/0,22 chưa thích nghi theo từng người.
 * **Hạn chế chung**: số liệu trên là dữ liệu tổng hợp do chính tác giả gieo lỗi nên Precision/Recall phản ánh thiết kế
   chứ không phải độ chính xác trên nhãn thật; chưa đo thời gian review.
+
+## Ch\u1ea1y tr\u00ean nh\u00e3n th\u1eadt c\u1ee7a g01-c1 (work/after)
+
+C\u1ea3 hai checker ch\u1ea1y tr\u00ean exports/after c\u1ee7a g01-c1 (480 frame state, 3 \u1ea3nh landmark synth) cho **0 flag**: kh\u00f4ng c\u00f3 c\u1ea1nh c\u1eaft, m\u00f4i trong n\u1eb1m trong m\u00f4i ngo\u00e0i, EAR nh\u1ea5t qu\u00e1n v\u1edbi nh\u00e3n m\u1eaft (g\u1ed3m frame 143: m\u1eaft tr\u00e1i nh\u1eafm, m\u1eaft ph\u1ea3i m\u1edf). PERCLOS proxy c\u1ee7a c1 = 47/480 = 0,098 (coverage 1,0) < 0,15 n\u00ean kh\u00f4ng b\u00e1o X_PERCLOS_HIGH. \u0110\u00e2y l\u00e0 k\u1ebft qu\u1ea3 tr\u00ean m\u1ed9t clip n\u00ean ch\u1ec9 x\u00e1c nh\u1eadn kh\u00f4ng c\u00f3 FP tr\u00ean d\u1eef li\u1ec7u th\u1eadt, kh\u00f4ng \u0111o \u0111\u01b0\u1ee3c recall.
+
