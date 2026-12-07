@@ -68,7 +68,7 @@ nhãn `half`, EAR vùng xám). Chi tiết ở [results.md](results.md).
 * **Hạn chế chung**: số liệu trên là dữ liệu tổng hợp do chính tác giả gieo lỗi nên Precision/Recall phản ánh thiết kế
   chứ không phải độ chính xác trên nhãn thật; chưa đo thời gian review.
 
-## Ch\u1ea1y tr\u00ean nh\u00e3n th\u1eadt c\u1ee7a g01-c1 (work/after)
+## Chạy trên nhãn thật đầy đủ của nhóm `day21-g01` (`work/after`)
 
-C\u1ea3 hai checker ch\u1ea1y tr\u00ean exports/after c\u1ee7a g01-c1 (480 frame state, 3 \u1ea3nh landmark synth) cho **0 flag**: kh\u00f4ng c\u00f3 c\u1ea1nh c\u1eaft, m\u00f4i trong n\u1eb1m trong m\u00f4i ngo\u00e0i, EAR nh\u1ea5t qu\u00e1n v\u1edbi nh\u00e3n m\u1eaft (g\u1ed3m frame 143: m\u1eaft tr\u00e1i nh\u1eafm, m\u1eaft ph\u1ea3i m\u1edf). PERCLOS proxy c\u1ee7a c1 = 47/480 = 0,098 (coverage 1,0) < 0,15 n\u00ean kh\u00f4ng b\u00e1o X_PERCLOS_HIGH. \u0110\u00e2y l\u00e0 k\u1ebft qu\u1ea3 tr\u00ean m\u1ed9t clip n\u00ean ch\u1ec9 x\u00e1c nh\u1eadn kh\u00f4ng c\u00f3 FP tr\u00ean d\u1eef li\u1ec7u th\u1eadt, kh\u00f4ng \u0111o \u0111\u01b0\u1ee3c recall.
+Cả hai checker chạy trên `work/after/` đầy đủ cả 3 clip (`1440` frame state, `12` ảnh / `12` mặt / `600` điểm landmark, `4` event gồm `g01-c1`, `g01-c2`, `g01-c3` và 3 ảnh thật LaPa `c1r`/`c2r`/`c3r`) đều cho **`0 flag`**: không có cạnh cắt nhau, mọi điểm môi trong hợp lệ trong đa giác môi ngoài, EAR nhất quán với nhãn mắt (gồm `g01-c1@143`: mắt trái nhắm, mắt phải mở), và độ phủ mắt hợp lệ của cả 3 clip đều `>= 80%`. PERCLOS proxy của `c1` là `47/480 = 0,098` (coverage `1,0`, `< 0,15`), `c2` là `4/472 = 0,008` (coverage `0,983`), `c3` là `10/440 = 0,023` (coverage `0,917`) nên không kích hoạt `X_PERCLOS_HIGH` hay `X_PERCLOS_INSUFFICIENT`. Kết quả này xác nhận **0 false positive** trên toàn bộ tập nhãn thật của nhóm (không đo recall do không có lỗi gieo trong bản `after`).
 

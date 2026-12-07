@@ -1,0 +1,55 @@
+layer,item_id,clip_id,sample_id,result,issue_id,evidence,reviewer,reviewed_at,version
+A,A1,g01-c1,all,pass,,"state values valid (480 frames, enum compliant, 1 face_state track)",tv3-2A202603046,2026-12-07,68483fe04394
+A,A2,g01-c1,all,pass,,"eye threshold open<20% / half 20-80% / closed>=80% verified (18..33, 193..195, 278..293)",tv3-2A202603046,2026-12-07,68483fe04394
+A,A3,g01-c1,all,pass,,asymmetric eye 140..147 set unknown + can_review=true (no guessing),tv3-2A202603046,2026-12-07,68483fe04394
+A,A4,g01-c1,all,pass,,synthetic_rgb modality recorded honestly in manifest/task,tv3-2A202603046,2026-12-07,68483fe04394
+A,A5,g01-c1,all,pass,,review flag + review_reason=asymmetric/partial_event set on asymmetric & boundary frames,tv3-2A202603046,2026-12-07,68483fe04394
+A,A6,g01-c1,all,pass,,"3 synth images (f00024, f00143, f00292): 1 group, 7 clusters, 50 IDs all visible",tv3-2A202603046,2026-12-07,68483fe04394
+A,A7,g01-c1,all,review_ok,,"synth landmark geometry ok; g01-c1@143 p24 differs 5.52px vs c1-r2 (NME=0.0063, adjudicated toward lash gap)",tv3-2A202603046,2026-12-07,68483fe04394
+A,A8,g01-c1,all,pass,,driver_id=drv-g01 and face_uid=g01-c1-drv; synthetic clip permitted,tv3-2A202603046,2026-12-07,68483fe04394
+B,B1,g01-c1,all,pass,,"events 18..33, 278..293, 468..479 all inside clip 0..479",tv3-2A202603046,2026-12-07,68483fe04394
+B,B2,g01-c1,all,pass,,"16f eyes_closed (18..33, 278..293) true; 3f blink (193..195) & 29f yawn (331..359) kept false",tv3-2A202603046,2026-12-07,68483fe04394
+B,B3,g01-c1,all,pass,,start true and end+1 false match eye=closed boundaries (0 frame err vs c1-r2),tv3-2A202603046,2026-12-07,68483fe04394
+B,B4,g01-c1,all,pass,,"no missed or extra confirmed events (TP=2, FP=0, FN=0 vs c1-r2)",tv3-2A202603046,2026-12-07,68483fe04394
+B,B5,g01-c1,all,pass,,"overlap F1=1.0, state frame_error_rate=0.0 across 480 frames vs c1-r2",tv3-2A202603046,2026-12-07,68483fe04394
+B,B6,g01-c1,all,review_ok,EVENT_DURATION-af1e991e14,"468..479 (12 frames, partial_end=1) marked true + partial_event per v1.1",tv3-2A202603046,2026-12-07,68483fe04394
+B,B7,g01-c1,all,pass,,"events consistent across exports/before, exports/after and work/after",tv3-2A202603046,2026-12-07,68483fe04394
+A,A6,g01-c1r,all,pass,,"g01-c1r_lapa_3955689260_0.jpg updated by TV2: 1 group, 7 clusters, 50 IDs present (0 checker flags)",tv1-2A202603096,2026-12-07,68483fe04394
+A,A7,g01-c1r,all,review_ok,,"target face near (336,348) annotated via local MediaPipe proposal; passes dms_lab check & bonus x_geometry (0 flags); pose visibility limitation noted in report",tv1-2A202603096,2026-12-07,68483fe04394
+A,A8,g01-c1r,all,pass,,face_uid=g01-c1r-drv; LaPa image handled locally per ATTRIBUTION.md,tv1-2A202603096,2026-12-07,68483fe04394
+A,A1,g01-c2,all,pass,,"state values valid (480 frames, 472 observed + 8 outside at 118..125)",tv3-2A202603046,2026-12-07,68483fe04394
+A,A2,g01-c2,all,pass,,eye thresholds verified; brief blink 331..340 (half/closed/half 10f) kept open<->closed without event,tv3-2A202603046,2026-12-07,68483fe04394
+A,A3,g01-c2,all,pass,,no guessing during outside 118..125 (all state/event attributes set unknown),tv3-2A202603046,2026-12-07,68483fe04394
+A,A4,g01-c2,all,pass,,simulated_gray recorded honestly as simulated_gray (never labeled NIR),tv3-2A202603046,2026-12-07,68483fe04394
+A,A5,g01-c2,all,pass,,outside/unknown flags set cleanly with 0 checker flags on video,tv3-2A202603046,2026-12-07,68483fe04394
+A,A6,g01-c2,all,pass,,"3 synth images (f00057, f00179, f00274): 1 group, 7 clusters, 50 IDs all visible",tv3-2A202603046,2026-12-07,68483fe04394
+A,A7,g01-c2,all,pass,,landmark geometry passes dms_lab check & bonus x_geometry (0 flags),tv3-2A202603046,2026-12-07,68483fe04394
+A,A8,g01-c2,all,pass,,"driver_id=drv-g01, face_uid=g01-c2-drv; synthetic clip permitted",tv3-2A202603046,2026-12-07,68483fe04394
+B,B1,g01-c2,all,pass,,"all transitions within 0..479 (55..79 other, 162..180 mirror, 211..228 side, 267..295 phone, 376..399 cluster)",tv3-2A202603046,2026-12-07,68483fe04394
+B,B2,g01-c2,all,pass,,phone gaze 267..295 is 29 frames (<30 threshold @30fps) -> phone_event=false,tv3-2A202603046,2026-12-07,68483fe04394
+B,B3,g01-c2,all,pass,,"state boundaries match visual transitions (down/other, right/mirror, right/side, down/phone, front/cluster)",tv3-2A202603046,2026-12-07,68483fe04394
+B,B4,g01-c2,all,pass,,0 missed/extra events verified (events.csv correctly empty for c2),tv3-2A202603046,2026-12-07,68483fe04394
+B,B5,g01-c2,all,pass,,clean save/export state between before and after with zero blockers/errors,tv3-2A202603046,2026-12-07,68483fe04394
+B,B6,g01-c2,all,pass,,outside 118..125 (8 frames) handled with unknown across states/events,tv3-2A202603046,2026-12-07,68483fe04394
+B,B7,g01-c2,all,pass,,events consistent with exports/after/day21-g01-state-g01-c2.zip,tv3-2A202603046,2026-12-07,68483fe04394
+A,A6,g01-c2r,all,review_ok,"VISIBILITY_MIN-a27e2b58aa,VISIBILITY_MIN-b4e10728cc,VISIBILITY_MIN-0fcbe79f1a",1 group/7 clusters/50 IDs: 27 visible + 23 occluded with visibility_reason=sunglasses (reviewed false_positive),tv3-2A202603046,2026-12-07,68483fe04394
+A,A7,g01-c2r,all,pass,,"bbox [159,150,358,410] matches target face near (262,302); passes x_geometry (0 flags)",tv3-2A202603046,2026-12-07,68483fe04394
+A,A8,g01-c2r,all,pass,,face_uid=g01-c2r-drv; LaPa image handled locally per ATTRIBUTION.md,tv3-2A202603046,2026-12-07,68483fe04394
+A,A1,g01-c3,all,fail_fixed,"EYE_AGGREGATE_MISMATCH-0bfa6f5db2,EYE_AGGREGATE_MISMATCH-8a8d88aea8,EYE_AGGREGATE_MISMATCH-0a5c879a08","before had 3 EYE_AGGREGATE_MISMATCH intervals & default gaze=unknown; after fixed all 480 frames enum & aggregate compliant (0 errors)",tv1-2A202603096,2026-12-07,68483fe04394
+A,A2,g01-c3,all,pass,,"eye thresholds verified: 20..29 closed (10f < 16 -> event false), 30..39 half, 170..179 & 220..249 occluded",tv1-2A202603096,2026-12-07,68483fe04394
+A,A3,g01-c3,all,pass,,"occlusion segments (70..99, 170..179, 220..249, 350..389) use occluded/unknown + review_reason=occlusion without guessing",tv1-2A202603096,2026-12-07,68483fe04394
+A,A4,g01-c3,all,pass,,synthetic_rgb modality recorded honestly in manifest/task,tv1-2A202603096,2026-12-07,68483fe04394
+A,A5,g01-c3,all,fail_fixed,"REVIEW_FLAG-b6c1a17e5e,UNKNOWN_NO_REASON-fbe65c5c0c","before had can_review=false on blur 130..139 & unknown without reason; after set can_review=true on all review_reason!=none frames",tv1-2A202603096,2026-12-07,68483fe04394
+A,A6,g01-c3,all,fail_fixed,"BAD_GROUP-eabaa8982c,BAD_GROUP-74f2862b7a,BAD_GROUP-aa3873cf39,VISIBILITY_MIN-65903eda3f","before missing face box & group_id on 3 synth images; after grouped face+7 skeletons (150 pts) with visibility_reason (6 VISIBILITY_MIN review flags documented false_positive)",tv1-2A202603096,2026-12-07,68483fe04394
+A,A7,g01-c3,all,pass,,all 3 synth images pass dms_lab check & bonus x_geometry + x_eye_signal (0 flags),tv1-2A202603096,2026-12-07,68483fe04394
+A,A8,g01-c3,all,fail_fixed,MISSING_DRIVER-f1697cd951,"before had empty driver_id; after set driver_id=drv-g01 and face_uid=g01-c3-drv; synthetic clip permitted",tv1-2A202603096,2026-12-07,68483fe04394
+B,B1,g01-c3,all,pass,,yawn event 290..319 inside clip 0..479,tv1-2A202603096,2026-12-07,68483fe04394
+B,B2,g01-c3,all,fail_fixed,EVENT_UNKNOWN-c4cb33e78f,"before left yawn_event=unknown on observable mouth=yawn 290..319 (30f >= 30); after set yawn_event=true (30f confirmed) and short eye closure 20..29 (10f) false",tv1-2A202603096,2026-12-07,68483fe04394
+B,B3,g01-c3,all,pass,,"yawn_event true at frame 290, false at end+1=320",tv1-2A202603096,2026-12-07,68483fe04394
+B,B4,g01-c3,all,pass,,no missed or extra events after fixing yawn 290..319,tv1-2A202603096,2026-12-07,68483fe04394
+B,B5,g01-c3,all,pass,,before and after exports cleanly separated with 0 errors in after,tv1-2A202603096,2026-12-07,68483fe04394
+B,B6,g01-c3,all,pass,,"unobservable occlusion segments (70..99, 170..179, 220..249, 350..389) set corresponding events=unknown without bridging",tv1-2A202603096,2026-12-07,68483fe04394
+B,B7,g01-c3,all,pass,,events.csv (yawn 290..319 confirmed) consistent with exports/after/day21-g01-state-g01-c3.zip,tv1-2A202603096,2026-12-07,68483fe04394
+A,A6,g01-c3r,all,fail_fixed,BAD_GROUP-51b7fc0c1d,"before had 7 skeletons ungrouped; after added face box (g01-c3r-drv) + group_id=1 with 50/50 visible points (0 flags)",tv1-2A202603096,2026-12-07,68483fe04394
+A,A7,g01-c3r,all,pass,,"50 landmarks bbox (217.1,248.6)-(455.0,469.6) matches target face near (343,394); passes x_geometry (0 flags)",tv1-2A202603096,2026-12-07,68483fe04394
+A,A8,g01-c3r,all,pass,,face_uid=g01-c3r-drv; LaPa image handled locally per ATTRIBUTION.md,tv1-2A202603096,2026-12-07,68483fe04394

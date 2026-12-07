@@ -1,0 +1,10 @@
+clip_id,driver_id,field,start,end,reason
+g01-c1,drv-g01,eye,140,147,asymmetric
+g01-c1,drv-g01,eyes_closed_event,140,147,asymmetric
+g01-c2,drv-g01,track,118,125,outside
+g01-c3,drv-g01,gaze,220,249,occlusion
+g01-c3,drv-g01,yawn_event,70,99,occlusion
+g01-c3,drv-g01,yawn_event,350,389,occlusion
+g01-c3,drv-g01,eyes_closed_event,170,179,occlusion
+g01-c3,drv-g01,eyes_closed_event,220,249,occlusion
+g01-c3,drv-g01,phone_event,220,249,occlusion
