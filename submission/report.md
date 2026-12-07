@@ -14,10 +14,10 @@
 
 | Clip | Ca khó | Cách xử lý |
 |---|---|---|
-| `c1` fatigue | Chớp mắt ngắn vs nhắm mắt thật; ngáp. Nhắm mắt cần ≥ 16 frame liên tục, ngáp ≥ 30 frame; `true` tại `start`, `false` tại `end+1`. | ⟦ví dụ frame + issue_id⟧ |
+| `c1` fatigue | Chớp mắt ngắn vs nhắm mắt thật; ngáp. Nhắm mắt cần ≥ 16 frame liên tục, ngáp ≥ 30 frame; `true` tại `start`, `false` tại `end+1`. | Nhắm mắt 18–33 và 278–293 đúng 16 frame (`eyes_closed_event=true`, sát ngưỡng); 193–195 chỉ 3 frame (`false`); 468–479 nhắm 12 frame chạm cuối clip: `true` + `partial_event`. Ngáp 331–359 chỉ 29 frame, thiếu 1 frame so với ngưỡng 30, nên `yawn_event=false`. Frame 140–147 chỉ nhắm mắt trái: `eye=unknown`, `asymmetric`, `can_review=true`. Nói chuyện (`talk`) 71–109 không phải ngáp. |
 | `c2` distraction (gray) | `gaze=phone` chỉ khi nhìn rõ điện thoại (nhìn xuống đùi là `other`), ≥ 30 frame. | ⟦…⟧ |
 | `c3` occlusion | Che khuất: dùng `occluded`/`unknown` + `review_reason`, không nối event qua đoạn `unknown`. | ⟦…⟧ |
-| `c1r` (LaPa, nghiêng mặt) | Điểm má khuất giữ trong skeleton, đặt `occluded`/`outside` + `visibility_reason`. | ⟦…⟧ |
+| `c1r` (LaPa, nghiêng mặt) | Điểm má khuất giữ trong skeleton, đặt `occluded`/`outside` + `visibility_reason`. | Mặt quay nghiêng (tỷ lệ lệch mũi/hai mắt ≈ 0,67). 50 điểm do MediaPipe FaceLandmarker chạy **cục bộ** đề xuất rồi ánh xạ sang sơ đồ 50 điểm (ảnh không rời máy), chọn khuôn mặt gần `(336, 348)`; tất cả điểm đặt `visible`, chưa đặt `occluded` vì chưa rà bằng mắt trên CVAT. Hạn chế: cần người rà lại vị trí và điểm bị khuất. `check` và checker hình học Bonus A cho 0 flag trên ảnh này. |
 | `c2r` (LaPa, bị che) | Kính/tay/tóc che điểm; chỉ gán khuôn mặt gần `(262, 302)`. | ⟦…⟧ |
 | `c3r` (LaPa, biểu cảm) | Há miệng mạnh, kiểm thứ tự `moingoai`/`moitrong`. | ⟦…⟧ |
 
@@ -29,7 +29,7 @@
 | `A_landmark_points` | ⟦…⟧ | ⟦…⟧ | ⟦…⟧ | ⟦…⟧ |
 | `B_events` | ⟦…⟧ | ⟦…⟧ | ⟦…⟧ | ⟦…⟧ |
 
-Các lỗi đã sửa (kèm `issue_id` từ `qc/review_log.csv`): ⟦…⟧.
+Riêng `c1` (video + 3 ảnh synth), vòng `before` và `after` đều chỉ có 1 flag mức `review`: `EVENT_DURATION-af1e991e14` (`g01-c1` frame 468, `eyes_closed` 12 frame, `partial_end=1`). Đây là sự kiện bị cắt ở biên cuối clip; theo guideline v1.1 nhãn đúng (`true` + `partial_event`) nên đề xuất `false_positive`, không sửa nhãn; hai vòng giống nhau. Các lỗi đã sửa của `c2`, `c3` và toàn nhóm: ⟦…⟧.
 
 ## 4. Đồng thuận và phân xử
 
