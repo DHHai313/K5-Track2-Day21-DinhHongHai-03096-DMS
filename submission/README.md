@@ -1,14 +1,15 @@
-# Day 21 — DMS Annotation & Quality Lab · Nhóm `day21-g01`
+# Day 21 — DMS Annotation & Quality Lab · Nhóm `vtv24h` (`day21-g01`)
 
+Nhóm: **`vtv24h`** · Mã nhóm: **`03096`** · Gói đề: **`day21-g01`** (xem thêm [group.md](group.md))  
 Phiên bản: `CVAT 2.75.0, dms_lab 1.1.0, guideline dms-lab-v1.1`
 
 ## Thành viên và đóng góp
 
-| Thành viên | Vai trò | Đóng góp |
-|---|---|---|
-| Thành viên 1 (Trưởng nhóm) | Annotator C · Data Engineer · Adjudicator | Quản trị repo fork, gán và sửa `g01-c3` + `g01-c3r`, lọc PII và gom ZIP, chạy pipeline `normalize`/`check`/`compare`/`qc`, làm trọng tài phân xử `c1` vs `c1-r2`, lập `qc_summary.json`, gom `submission/` và gắn tag nộp bài. |
-| Thành viên 2 | Annotator A · Report · Bonus | Gán và sửa `g01-c1` + `g01-c1r`, tham gia phân xử `c1`, viết `submission/README.md` và `submission/report.md`, xây dựng và kiểm thử Bonus A (Geometry) + C (EAR/PERCLOS) trong `submission/bonus/`. |
-| Thành viên 3 | Annotator độc lập · Annotator B · Reviewer | Gán độc lập `g01-c1` bản `--replica 2` (`overlap`), gán và sửa `g01-c2` + `g01-c2r`, review flag để lập `qc/review_log.csv`, tham gia phân xử `c1-r2` và điền `qc/qc_form.csv`. |
+| Thành viên | MSSV | Vai trò | Đóng góp |
+|---|---|---|---|
+| Đinh Hồng Hải (Thành viên 1 · Lead) | `2A202603096` | Annotator C · Data Engineer · Adjudicator | Quản trị repo fork, gán và sửa `g01-c3` + `g01-c3r`, lọc PII và gom ZIP, chạy pipeline `normalize`/`check`/`compare`/`qc`, làm trọng tài phân xử `c1` vs `c1-r2`, lập `qc_summary.json`, gom `submission/` và gắn tag nộp bài. |
+| Bùi Thảo Linh (Thành viên 2) | `2A202603093` | Annotator A · Report · Bonus | Gán và sửa `g01-c1` + `g01-c1r`, tham gia phân xử `c1`, viết `submission/README.md` và `submission/report.md`, xây dựng và kiểm thử Bonus A (Geometry) + C (EAR/PERCLOS) trong `submission/bonus/`. |
+| Vũ Văn Đằng (Thành viên 3) | `2A202603046` | Annotator độc lập · Annotator B · Reviewer | Gán độc lập `g01-c1` bản `--replica 2` (`overlap`), gán và sửa `g01-c2` + `g01-c2r`, review flag để lập `qc/review_log.csv`, cập nhật đo đồng thuận `qc/agreement.json`, tham gia phân xử `c1-r2` và điền `qc/qc_form.csv`. |
 
 ## Lệnh chạy lại (từ gốc repo)
 
